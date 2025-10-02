@@ -8,7 +8,7 @@ from flask_cors import CORS  # <-- 1. IMPORTAR A BIBLIOTECA
 # ==============================================================================
 
 app = Flask(__name__)
-CORS(app)  # <-- 2. HABILITAR CORS PARA TODA A APLICAÇÃO
+CORS(app, resources={r"/*": {"origins": "*"}})
 
 # --- Constantes de Features e Classes ---
 KEPLER_FEATURES = [
@@ -94,4 +94,5 @@ def predict(model_name):
 # ==============================================================================
 
 if __name__ == '__main__':
+
     app.run(port=5000, debug=True)
